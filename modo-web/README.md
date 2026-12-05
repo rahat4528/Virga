@@ -1,4 +1,4 @@
-# Virga — Considered Fashion & Living (`virga-store`)
+![alt text](image.png)# Virga — Considered Fashion & Living (`virga-store`)
 
 A full-stack editorial e-commerce platform and Studio workspace built with **Next.js 15**, **React 19**, **TypeScript**, **MongoDB**, and **TailwindCSS v4**.
 
@@ -13,7 +13,7 @@ A full-stack editorial e-commerce platform and Studio workspace built with **Nex
 | Database | MongoDB + Mongoose `^8.18.2` |
 | Auth | Auth.js v5 (Credentials + Edge/Node RBAC split) |
 | Validation | Zod `3.25.67` |
-| Fonts | Bricolage Grotesque + Manrope + JetBrains Mono |
+| Fonts | Cormorant Garamond + Manrope + JetBrains Mono |
 
 ## Getting Started
 

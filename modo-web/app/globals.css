@@ -4,83 +4,83 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Virga Sand & Ink Palette — Warm, Tactile, Editorial */
-  --background: oklch(0.97 0.008 78); /* #F7F4EE Warm Linen Sand */
-  --foreground: oklch(0.16 0.012 45); /* #13110F Deep Charcoal Ink */
-  --card: oklch(0.99 0.004 80);       /* #FCFAF7 Clean Ivory Surface */
-  --card-foreground: oklch(0.16 0.012 45);
-  --popover: oklch(0.99 0.004 80);
-  --popover-foreground: oklch(0.16 0.012 45);
+  /* Virga Gallery White & Pure Ink Editorial Palette */
+  --background: oklch(0.996 0.002 80); /* #FFFFFF / #FEFEFC Gallery White */
+  --foreground: oklch(0.14 0.006 50);  /* #111110 Pure Crisp Ink */
+  --card: oklch(0.996 0.002 80);
+  --card-foreground: oklch(0.14 0.006 50);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.14 0.006 50);
 
-  /* Brand Accents */
-  --primary: oklch(0.50 0.15 40);     /* Terracotta Clay #A84E27 */
-  --primary-foreground: oklch(0.98 0.005 75);
-  --secondary: oklch(0.42 0.065 145); /* Deep Atelier Moss #3A5745 */
-  --secondary-foreground: oklch(0.98 0.005 75);
+  /* Brand Accents — High-Contrast Ink Primary + Subtle Atelier Moss */
+  --primary: oklch(0.14 0.006 50);     /* Pure Ink #111110 */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.42 0.065 145);  /* Deep Atelier Moss */
+  --secondary-foreground: oklch(0.99 0 0);
 
-  --muted: oklch(0.93 0.01 75);       /* Warm Oat Muted */
-  --muted-foreground: oklch(0.46 0.015 50); /* Refined Warm Slate */
-  --accent: oklch(0.94 0.012 72);
-  --accent-foreground: oklch(0.16 0.012 45);
+  --muted: oklch(0.962 0.004 80);      /* Soft Gallery Stone #F5F5F3 */
+  --muted-foreground: oklch(0.48 0.008 50); /* Editorial Neutral Grey */
+  --accent: oklch(0.955 0.005 80);
+  --accent-foreground: oklch(0.14 0.006 50);
   --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.98 0.005 75);
+  --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.89 0.008 75);     /* Hairline Linen Border */
-  --input: oklch(0.89 0.008 75);
-  --ring: oklch(0.50 0.15 40);
+  --border: oklch(0.90 0.004 80);      /* Crisp Architectural Hairline */
+  --input: oklch(0.88 0.005 80);
+  --ring: oklch(0.14 0.006 50);
 
-  /* Architectural Radii (Tailored luxury rather than bubbly roundness) */
-  --radius: 0.5rem; /* 8px baseline */
+  /* Crisp Architectural Radii */
+  --radius: 0.125rem; /* 2px subtle architectural edge */
 
   /* Fonts */
   --font-sans: var(--font-sans, "Manrope", sans-serif);
-  --font-heading: var(--font-heading, "Bricolage Grotesque", sans-serif);
+  --font-heading: var(--font-heading, "Cormorant Garamond", Georgia, serif);
   --font-mono: var(--font-mono, "JetBrains Mono", monospace);
 
   /* Studio Sidebar */
-  --sidebar: oklch(0.95 0.008 75);
-  --sidebar-foreground: oklch(0.16 0.012 45);
-  --sidebar-primary: oklch(0.50 0.15 40);
-  --sidebar-primary-foreground: oklch(0.98 0.005 75);
-  --sidebar-accent: oklch(0.92 0.01 75);
-  --sidebar-accent-foreground: oklch(0.16 0.012 45);
-  --sidebar-border: oklch(0.89 0.008 75);
-  --sidebar-ring: oklch(0.50 0.15 40);
+  --sidebar: oklch(0.975 0.003 80);
+  --sidebar-foreground: oklch(0.14 0.006 50);
+  --sidebar-primary: oklch(0.14 0.006 50);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.94 0.005 80);
+  --sidebar-accent-foreground: oklch(0.14 0.006 50);
+  --sidebar-border: oklch(0.90 0.004 80);
+  --sidebar-ring: oklch(0.14 0.006 50);
 }
 
 .dark {
-  /* Virga Charcoal & Lifted Clay/Moss (Dark Mode) */
-  --background: oklch(0.18 0.012 45); /* #161311 Warm Charcoal Slate */
-  --foreground: oklch(0.96 0.008 75);
-  --card: oklch(0.22 0.012 45);       /* #1E1A18 Lifted Charcoal Card */
-  --card-foreground: oklch(0.96 0.008 75);
-  --popover: oklch(0.22 0.012 45);
-  --popover-foreground: oklch(0.96 0.008 75);
+  /* Virga Charcoal & Ivory Gallery (Dark Mode) */
+  --background: oklch(0.14 0.006 45);
+  --foreground: oklch(0.96 0.004 80);
+  --card: oklch(0.18 0.006 45);
+  --card-foreground: oklch(0.96 0.004 80);
+  --popover: oklch(0.18 0.006 45);
+  --popover-foreground: oklch(0.96 0.004 80);
 
-  --primary: oklch(0.68 0.14 45);     /* Warm Lifted Clay */
-  --primary-foreground: oklch(0.14 0.01 45);
-  --secondary: oklch(0.62 0.07 148);   /* Lifted Atelier Moss */
-  --secondary-foreground: oklch(0.14 0.01 45);
+  --primary: oklch(0.96 0.004 80);
+  --primary-foreground: oklch(0.14 0.006 45);
+  --secondary: oklch(0.62 0.07 148);
+  --secondary-foreground: oklch(0.14 0.006 45);
 
-  --muted: oklch(0.27 0.012 45);
-  --muted-foreground: oklch(0.72 0.01 75);
-  --accent: oklch(0.29 0.012 45);
-  --accent-foreground: oklch(0.96 0.008 75);
+  --muted: oklch(0.22 0.006 45);
+  --muted-foreground: oklch(0.70 0.006 75);
+  --accent: oklch(0.24 0.006 45);
+  --accent-foreground: oklch(0.96 0.004 80);
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.98 0.005 75);
 
-  --border: oklch(0.30 0.012 45);     /* Subtle Dark Hairline */
-  --input: oklch(0.30 0.012 45);
-  --ring: oklch(0.68 0.14 45);
+  --border: oklch(0.28 0.006 45);
+  --input: oklch(0.28 0.006 45);
+  --ring: oklch(0.96 0.004 80);
 
-  --sidebar: oklch(0.16 0.012 45);
-  --sidebar-foreground: oklch(0.96 0.008 75);
-  --sidebar-primary: oklch(0.68 0.14 45);
-  --sidebar-primary-foreground: oklch(0.14 0.01 45);
-  --sidebar-accent: oklch(0.24 0.012 45);
-  --sidebar-accent-foreground: oklch(0.96 0.008 75);
-  --sidebar-border: oklch(0.28 0.012 45);
-  --sidebar-ring: oklch(0.68 0.14 45);
+  --sidebar: oklch(0.16 0.006 45);
+  --sidebar-foreground: oklch(0.96 0.004 80);
+  --sidebar-primary: oklch(0.96 0.004 80);
+  --sidebar-primary-foreground: oklch(0.14 0.006 45);
+  --sidebar-accent: oklch(0.22 0.006 45);
+  --sidebar-accent-foreground: oklch(0.96 0.004 80);
+  --sidebar-border: oklch(0.26 0.006 45);
+  --sidebar-ring: oklch(0.96 0.004 80);
 }
 
 @theme inline {
@@ -117,10 +117,10 @@
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
 
-  --radius-sm: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius));
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 4px);
-  --radius-xl: calc(var(--radius) + 8px);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
@@ -128,12 +128,12 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1;
+    @apply bg-background text-foreground antialiased selection:bg-foreground/10 selection:text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), var(--font-sans), sans-serif;
-    letter-spacing: -0.025em;
+    font-family: var(--font-heading), Georgia, serif;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -145,7 +145,7 @@
   margin-right: auto;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
-  max-width: 86rem;
+  max-width: 76rem;
 }
 
 @media (min-width: 640px) {
@@ -159,26 +159,26 @@
 @media (min-width: 1024px) {
   .container-virga,
   .container-modo {
-    padding-left: 3.5rem;
-    padding-right: 3.5rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
   }
 }
 
 /* Editorial Micro-Typography */
 .editorial-caps {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .editorial-serif-accent {
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
 }
 
-/* Hairline dividers for luxury feel */
+/* Hairline dividers */
 .hairline-border {
   border-width: 1px;
   border-color: var(--border);
@@ -186,14 +186,14 @@
 
 /* Smooth Image zoom & fade transitions */
 .editorial-image-hover {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-image-hover:hover {
   transform: scale(1.03);
 }
 
-/* Custom minimal scrollbar */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -204,12 +204,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.85 0.01 75);
-  border-radius: 9999px;
+  background: oklch(0.85 0.005 75);
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: oklch(0.32 0.01 45);
+  background: oklch(0.32 0.006 45);
 }
 
 /* Reduced Motion Support */

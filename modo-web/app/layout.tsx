@@ -1,14 +1,16 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Bricolage_Grotesque, Manrope, JetBrains_Mono } from "next/font/google"
+import { Cormorant_Garamond, Manrope, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Toaster } from "sonner"
 import { Suspense } from "react"
 import { AppearanceProvider } from "@/components/appearance-provider"
+import { NewsletterModal } from "@/components/newsletter-modal"
 import "./globals.css"
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-heading",
   display: "swap",
 })
@@ -57,7 +59,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`${cormorantGaramond.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <body className="font-sans antialiased min-h-screen bg-background text-foreground flex flex-col">
         <AppearanceProvider
@@ -67,6 +69,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Suspense fallback={null}>{children}</Suspense>
+          <NewsletterModal />
           <Toaster richColors position="top-right" />
         </AppearanceProvider>
         <Analytics />

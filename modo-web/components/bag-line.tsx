@@ -29,7 +29,7 @@ export function BagLine({ item, onUpdateQty, onRemove }: BagLineProps) {
     <div className="flex items-center gap-4 py-5 border-b border-border/60">
       <Link
         href={`/shop/${item.slug}`}
-        className="relative w-20 h-24 sm:w-24 sm:h-28 flex-shrink-0 rounded-xl overflow-hidden bg-muted border border-border/60"
+        className="relative w-20 h-24 sm:w-24 sm:h-28 flex-shrink-0 overflow-hidden bg-muted border border-border/60"
       >
         <Image
           src={item.image || "/placeholder.jpg"}
@@ -57,7 +57,7 @@ export function BagLine({ item, onUpdateQty, onRemove }: BagLineProps) {
 
       <div className="flex flex-col sm:flex-row items-end sm:items-center gap-3">
         {/* Quantity Controls */}
-        <div className="flex items-center rounded-full border border-border bg-card px-2 py-1 space-x-2">
+        <div className="flex items-center border border-border bg-background px-2.5 py-1.5 space-x-2.5">
           <button
             onClick={() => onUpdateQty(item.id, Math.max(1, item.qty - 1))}
             className="p-0.5 hover:text-primary text-muted-foreground transition-colors"

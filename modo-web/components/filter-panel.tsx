@@ -147,18 +147,18 @@ export function FilterPanel({ collections = [] }: FilterPanelProps) {
   return (
     <>
       {/* Desktop Sidebar (hidden on mobile/tablet) */}
-      <aside className="hidden lg:block p-6 rounded-xl bg-card border border-border/80 shadow-sm sticky top-24">
+      <aside className="hidden lg:block p-6 bg-background border border-border sticky top-24">
         <FilterContent />
       </aside>
 
       {/* Mobile Drawer Trigger (visible on mobile/tablet) */}
-      <div className="lg:hidden flex items-center justify-between w-full p-3 rounded-lg bg-card border border-border">
+      <div className="lg:hidden flex items-center justify-between w-full p-3 bg-background border border-border">
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
             Filter Pieces
           </span>
           {activeFiltersCount > 0 && (
-            <span className="text-[10px] font-mono bg-primary text-primary-foreground px-2 py-0.5 rounded-full">
+            <span className="text-[10px] font-mono bg-foreground text-background px-2 py-0.5">
               {activeFiltersCount} active
             </span>
           )}
@@ -166,7 +166,7 @@ export function FilterPanel({ collections = [] }: FilterPanelProps) {
 
         <Sheet open={isMobileDrawerOpen} onOpenChange={setIsMobileDrawerOpen}>
           <SheetTrigger asChild>
-            <Button size="sm" variant="outline" className="rounded-full text-xs h-8 gap-1.5 px-3">
+            <Button size="sm" variant="outline" className="rounded-none text-xs h-8 gap-1.5 px-3">
               <SlidersHorizontal className="h-3 w-3" />
               <span>Filters & Sort</span>
             </Button>

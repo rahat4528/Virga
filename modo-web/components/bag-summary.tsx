@@ -67,8 +67,8 @@ export function BagSummary({
   }
 
   return (
-    <div className="p-6 sm:p-7 rounded-xl bg-card border border-border shadow-sm space-y-6">
-      <h3 className="font-heading text-lg font-bold tracking-tight text-foreground pb-3 border-b border-border/60">
+    <div className="p-6 sm:p-7 bg-background border border-border space-y-6">
+      <h3 className="font-heading text-xl font-normal tracking-tight text-foreground pb-3 border-b border-border/60">
         Order Summary
       </h3>
 
@@ -133,13 +133,13 @@ export function BagSummary({
             value={promoInput}
             onChange={(e) => setPromoInput(e.target.value)}
             disabled={isApplying || subtotal <= 0}
-            className="rounded-lg text-xs font-mono uppercase h-9 bg-background"
+            className="rounded-none text-xs font-mono uppercase h-10 bg-background"
           />
           <Button
             type="submit"
             variant="outline"
             disabled={isApplying || subtotal <= 0}
-            className="rounded-lg text-xs px-4 h-9 shrink-0"
+            className="rounded-none text-[10px] font-semibold uppercase tracking-[0.14em] px-4 h-10 shrink-0"
           >
             {isApplying ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Apply"}
           </Button>
@@ -147,14 +147,14 @@ export function BagSummary({
       )}
 
       {subtotal > 0 ? (
-        <Button asChild size="lg" className="w-full rounded-full font-medium shadow-sm h-11 text-sm">
+        <Button asChild size="lg" className="w-full rounded-none font-semibold uppercase tracking-[0.16em] h-11 text-[10px] bg-foreground text-background hover:bg-foreground/90">
           <Link href="/checkout" className="inline-flex items-center justify-center gap-2">
             <span>Proceed to Checkout</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </Button>
       ) : (
-        <Button disabled size="lg" className="w-full rounded-full font-medium h-11 text-sm">
+        <Button disabled size="lg" className="w-full rounded-none font-semibold uppercase tracking-[0.16em] h-11 text-[10px]">
           Shopping Bag Empty
         </Button>
       )}

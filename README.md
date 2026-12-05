@@ -15,7 +15,7 @@ Virga is a full-stack e-commerce platform built with **Next.js 15 (App Router)**
 | Language | TypeScript `^5` (Strict) |
 | UI & Components | React `^19.2.0`, Radix UI, shadcn/ui, `lucide-react`, `recharts`, `sonner` |
 | Styling | TailwindCSS `^4.1.9` (`@tailwindcss/postcss`), OKLCH Sand / Ink / Clay / Moss theme (Light & Dark) |
-| Typography | `Bricolage Grotesque`, `Manrope`, `JetBrains Mono` |
+| Typography | `Cormorant Garamond`, `Manrope`, `JetBrains Mono` |
 | Database & Validation | MongoDB + Mongoose `^8.18.2`, Zod `3.25.67` |
 | Auth & Security | Auth.js v5 (`next-auth`), `bcryptjs`, Edge/Node split, CSP & HSTS headers, sliding-window rate limiter |
 | Testing & CI | Vitest, Playwright, ESLint, Prettier, GitHub Actions |

@@ -6,6 +6,7 @@ import ItemGallery from "@/components/item-gallery"
 import ItemReviews from "@/components/item-reviews"
 import ItemQuestions from "@/components/item-questions"
 import PairsWellWith from "@/components/pairs-well-with"
+import NewsletterBand from "@/components/newsletter-band"
 import TrailNav from "@/components/trail-nav"
 import dbConnect from "@/lib/db"
 import Item from "@/models/Item"
@@ -13,7 +14,6 @@ import Review from "@/models/Review"
 import { formatPrice } from "@/lib/cn"
 import { AddToBagClient } from "./add-to-bag-client"
 import type { ItemDto } from "@/types/item"
-import { Sparkles, ShieldCheck, RefreshCw } from "lucide-react"
 
 interface ItemPageProps {
   params: Promise<{ slug: string }>
@@ -79,6 +79,13 @@ export default async function ItemDetailPage({ params }: ItemPageProps) {
       : ""
 
   const hasDiscount = item.listPrice && item.listPrice > item.price
+  const statusTag =
+    item.state === "sold-out"
+      ? "SOLD OUT"
+      : item.isFresh
+      ? "NEW ARRIVAL"
+      : "IN STOCK"
+
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://virga.store"
   const productJsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -106,103 +113,78 @@ export default async function ItemDetailPage({ params }: ItemPageProps) {
         dangerouslySetInnerHTML={{ __html: productJsonLd }}
       />
       <TopBar />
-      <main className="flex-1 container-virga py-6 sm:py-8 space-y-12">
-        <TrailNav
-          items={[
-            { label: "Shop", href: "/shop" },
-            ...(collectionSlug ? [{ label: collectionTitle, href: `/collections/${collectionSlug}` }] : []),
-            { label: item.title },
-          ]}
-        />
+      <main className="flex-1">
+        <div className="container-virga py-8 sm:py-12 space-y-14">
+          <TrailNav
+            items={[
+              { label: "Shop", href: "/shop" },
+              ...(collectionSlug
+                ? [{ label: collectionTitle, href: `/collections/${collectionSlug}` }]
+                : []),
+              { label: item.title },
+            ]}
+          />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          {/* Gallery */}
-          <div className="lg:col-span-7">
-            <ItemGallery gallery={item.gallery} title={item.title} />
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            {/* Gallery */}
+            <div className="lg:col-span-7">
+              <ItemGallery gallery={item.gallery} title={item.title} />
+            </div>
 
-          {/* Details & Purchasing */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                <span className="text-primary font-semibold uppercase tracking-wider">{collectionTitle}</span>
-                {item.isFresh && (
-                  <>
-                    <span>·</span>
-                    <span className="text-foreground font-medium uppercase tracking-wider">New Arrival</span>
-                  </>
-                )}
-              </div>
-
-              <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-                {item.title}
-              </h1>
-
-              {item.summary && (
-                <p className="text-sm text-muted-foreground leading-relaxed font-light">
-                  {item.summary}
-                </p>
-              )}
-
-              <div className="flex items-center space-x-3 pt-2">
-                <span className="font-heading text-2xl font-bold text-foreground tracking-tight">
-                  {formatPrice(item.price)}
+            {/* Details & Purchasing */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-3">
+                <span className="bg-foreground text-background text-[9px] font-medium uppercase tracking-[0.16em] px-2.5 py-1 inline-block">
+                  {statusTag}
                 </span>
-                {hasDiscount && (
-                  <>
-                    <span className="text-sm text-muted-foreground line-through font-normal">
+
+                <h1 className="font-heading text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+                  {item.title}
+                </h1>
+
+                <div className="flex items-baseline space-x-3">
+                  <span className="font-heading text-2xl sm:text-3xl font-normal text-foreground">
+                    {formatPrice(item.price)}
+                  </span>
+                  {hasDiscount && (
+                    <span className="text-sm text-muted-foreground line-through">
                       {formatPrice(item.listPrice!)}
                     </span>
-                    <span className="text-xs font-mono font-semibold text-primary uppercase tracking-wider">
-                      Save {Math.round(((item.listPrice! - item.price) / item.listPrice!) * 100)}%
-                    </span>
-                  </>
+                  )}
+                </div>
+
+                {item.summary && (
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-1">
+                    {item.summary}
+                  </p>
                 )}
               </div>
-            </div>
 
-            {/* Interactive Add to Bag component */}
-            <AddToBagClient item={item} />
+              <AddToBagClient item={item} />
 
-            {/* Atelier Guarantees Strip */}
-            <div className="p-4 rounded-xl bg-card border border-border/80 space-y-2.5 text-xs text-muted-foreground">
-              <div className="flex items-center gap-2 text-foreground font-medium">
-                <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-                <span>Atelier Standard & Lifetime Repair Consults</span>
+              <div className="pt-6 border-t border-border/60 space-y-2.5">
+                <h3 className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground font-medium">
+                  Materials & Craft
+                </h3>
+                <p className="text-xs sm:text-sm text-foreground/85 leading-relaxed whitespace-pre-line">
+                  {item.description}
+                </p>
               </div>
-              <p className="pl-6 text-[11px] leading-relaxed text-muted-foreground">
-                Each piece includes replacement horn buttons and direct access to tailoring advice from our New York atelier.
-              </p>
-              <div className="flex items-center gap-2 text-foreground font-medium pt-1 border-t border-border/50">
-                <RefreshCw className="h-4 w-4 text-secondary shrink-0" />
-                <span>Complimentary Carbon-Neutral Returns within 30 Days</span>
-              </div>
-            </div>
 
-            {/* Narrative description */}
-            <div className="pt-6 border-t border-border/60 space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
-                Tailoring & Material Narrative
-              </h3>
-              <p className="text-sm text-foreground/80 leading-relaxed whitespace-pre-line font-light">
-                {item.description}
-              </p>
+              <ItemQuestions details={item.details} />
             </div>
-
-            {/* Questions & Materials Accordion */}
-            <ItemQuestions details={item.details} />
           </div>
+
+          <ItemReviews
+            itemId={item._id}
+            ratingStats={item.ratingStats || { avg: 5, total: 1 }}
+            initialReviews={reviews}
+          />
+
+          <PairsWellWith items={relatedItems} />
         </div>
 
-        {/* Reviews Section */}
-        <ItemReviews
-          itemId={item._id}
-          ratingStats={item.ratingStats || { avg: 5, total: 1 }}
-          initialReviews={reviews}
-        />
-
-        {/* Related Strip */}
-        <PairsWellWith items={relatedItems} />
+        <NewsletterBand />
       </main>
       <SiteFooter />
     </div>

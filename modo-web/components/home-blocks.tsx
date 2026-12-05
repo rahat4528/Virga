@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { formatPrice } from "@/lib/cn"
 import type { HomeBlockDto } from "@/types/home-blocks"
 import type { ItemDto } from "@/types/item"
@@ -9,151 +9,135 @@ interface HomeBlocksProps {
   blocks?: HomeBlockDto[]
 }
 
+function ProductGalleryCard({ item }: { item: ItemDto }) {
+  const cover =
+    item.gallery?.find((g) => g.isCover)?.src ||
+    item.gallery?.[0]?.src ||
+    "/placeholder.jpg"
+  const hasDiscount = item.listPrice && item.listPrice > item.price
+  const badgeLabel =
+    item.state === "sold-out"
+      ? "SOLD OUT"
+      : item.isFresh
+      ? "NEW"
+      : hasDiscount
+      ? "ARCHIVE"
+      : null
+
+  return (
+    <Link href={`/shop/${item.slug}`} className="group block space-y-2.5">
+      <div className="relative aspect-[3/4] overflow-hidden bg-muted">
+        <Image
+          src={cover}
+          alt={item.title}
+          fill
+          sizes="(min-width: 1024px) 24vw, 50vw"
+          className="object-cover object-center transition-transform duration-700 group-hover:scale-103"
+        />
+        {badgeLabel && (
+          <div className="absolute top-3 right-3">
+            <span className="bg-foreground text-background text-[9px] uppercase font-medium tracking-[0.16em] px-2.5 py-1 inline-block">
+              {badgeLabel}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-0.5">
+        <h3 className="text-xs sm:text-sm font-medium text-foreground group-hover:text-muted-foreground transition-colors line-clamp-1">
+          {item.title}
+        </h3>
+        <div className="flex items-center space-x-2 text-xs text-muted-foreground">
+          <span className="font-medium text-foreground">{formatPrice(item.price)}</span>
+          {hasDiscount && (
+            <span className="line-through">{formatPrice(item.listPrice!)}</span>
+          )}
+        </div>
+      </div>
+    </Link>
+  )
+}
+
 export function HomeBlocks({ blocks = [] }: HomeBlocksProps) {
   if (!blocks || blocks.length === 0) return null
 
   return (
-    <div className="space-y-24 py-16">
+    <div className="space-y-20 py-10">
       {blocks.map((block, blockIndex) => {
         const items = (block.items || []) as ItemDto[]
         if (!items || items.length === 0) return null
 
-        return (
-          <div key={block._id} className="space-y-16">
-            <section className="container-virga">
-              {/* Section Header */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-border/60">
-                <div className="space-y-1">
-                  <span className="editorial-caps text-primary">
-                    Curated Spotlight · 0{blockIndex + 1}
-                  </span>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                    {block.heading}
-                  </h2>
-                  {block.blurb && (
-                    <p className="text-sm text-muted-foreground max-w-xl leading-relaxed pt-1 font-light">
-                      {block.blurb}
-                    </p>
-                  )}
-                </div>
-                <Link
-                  href="/shop"
-                  className="text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5 group shrink-0"
-                >
-                  <span>Explore All ({items.length})</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
+        // First block uses the asymmetric 4-column editorial spotlight matching the design mockup
+        if (blockIndex === 0) {
+          return (
+            <div key={block._id} className="space-y-20">
+              {/* Centered Editorial Quote Interstitial */}
+              <div className="container-virga py-10 sm:py-16">
+                <p className="font-heading text-2xl sm:text-3xl font-normal text-center text-foreground max-w-xl mx-auto leading-snug">
+                  &ldquo;Wear and presence are to daily ritual what light and patience are to enduring craft.&rdquo;
+                </p>
               </div>
 
-              {/* Product Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-                {items.slice(0, 4).map((item) => {
-                  const cover =
-                    item.gallery?.find((g) => g.isCover)?.src ||
-                    item.gallery?.[0]?.src ||
-                    "/placeholder.jpg"
-                  const hasDiscount = item.listPrice && item.listPrice > item.price
-
-                  return (
-                    <Link
-                      key={item._id}
-                      href={`/shop/${item.slug}`}
-                      className="group block space-y-3"
-                    >
-                      <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-muted border border-border/70 shadow-sm transition-all duration-300 group-hover:border-border">
-                        <Image
-                          src={cover}
-                          alt={item.title}
-                          fill
-                          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw"
-                          className="object-cover object-center transition-transform duration-700 group-hover:scale-104"
-                        />
-                        {item.isFresh && (
-                          <div className="absolute top-2.5 left-2.5">
-                            <span className="bg-foreground text-background text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-md font-medium shadow-sm">
-                              New
-                            </span>
-                          </div>
-                        )}
-                        {hasDiscount && (
-                          <div className="absolute top-2.5 right-2.5">
-                            <span className="bg-primary text-primary-foreground text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-md font-medium shadow-sm">
-                              Sale
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="space-y-1">
-                        <h3 className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-1 leading-snug">
-                          {item.title}
-                        </h3>
-                        <div className="flex items-center space-x-2 text-sm pt-0.5">
-                          <span className="font-semibold text-foreground tracking-tight">
-                            {formatPrice(item.price)}
-                          </span>
-                          {hasDiscount && (
-                            <span className="text-xs text-muted-foreground line-through font-normal">
-                              {formatPrice(item.listPrice!)}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </Link>
-                  )
-                })}
-              </div>
-            </section>
-
-            {/* Atelier Craftsmanship Editorial Interstitial (Inserted after the first block to break repetitive grid rhythm) */}
-            {blockIndex === 0 && (
-              <section className="bg-card border-y border-border/80 py-16 sm:py-20">
-                <div className="container-virga">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div className="lg:col-span-6 space-y-6">
-                      <span className="editorial-caps text-secondary">The Material Standard</span>
-                      <h3 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-foreground leading-tight">
-                        &ldquo;We design for the ritual of daily living, choosing fibers that deepen in beauty through wear.&rdquo;
-                      </h3>
-                      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-lg font-light">
-                        Every yarn in our knitwear and every bolt of linen is sourced from certified ethical cooperatives in Biella and Porto. No synthetic blends, no ephemeral seasonal cycles.
+              {/* Asymmetric 1 + 3 Featured Row */}
+              <section className="container-virga">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div className="lg:col-span-3 space-y-4">
+                    <h2 className="font-heading text-2xl sm:text-3xl font-normal text-foreground">
+                      {block.heading}
+                    </h2>
+                    {block.blurb && (
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {block.blurb}
                       </p>
-                      <div className="pt-2">
-                        <Link
-                          href="/story"
-                          className="text-xs font-mono uppercase tracking-wider text-foreground hover:text-primary transition-colors inline-flex items-center gap-2 group underline underline-offset-4"
-                        >
-                          <span>Discover Our Atelier Mills</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Link>
-                      </div>
+                    )}
+                    <div className="pt-2">
+                      <Button
+                        asChild
+                        variant="outline"
+                        className="rounded-none h-10 px-6 text-[10px] font-semibold uppercase tracking-[0.16em] border-foreground text-foreground hover:bg-foreground hover:text-background"
+                      >
+                        <Link href="/shop">View All Pieces</Link>
+                      </Button>
                     </div>
+                  </div>
 
-                    <div className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6">
-                      <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-muted border shadow-sm">
-                        <Image
-                          src="/minimalist-clothing-rack.jpg"
-                          alt="Atelier Tailoring"
-                          fill
-                          sizes="(min-width: 1024px) 25vw, 50vw"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-muted border shadow-sm mt-6">
-                        <Image
-                          src="/artisan-ceramics-collection.jpg"
-                          alt="Artisan Ceramics"
-                          fill
-                          sizes="(min-width: 1024px) 25vw, 50vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
+                  <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    {items.slice(0, 3).map((item) => (
+                      <ProductGalleryCard key={item._id} item={item} />
+                    ))}
                   </div>
                 </div>
               </section>
-            )}
-          </div>
+            </div>
+          )
+        }
+
+        // Subsequent blocks use clean 4-column gallery grid
+        return (
+          <section key={block._id} className="container-virga space-y-8 pt-6 border-t border-border/60">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1">
+                <h2 className="font-heading text-2xl sm:text-3xl font-normal text-foreground">
+                  {block.heading}
+                </h2>
+                {block.blurb && (
+                  <p className="text-xs text-muted-foreground max-w-lg">{block.blurb}</p>
+                )}
+              </div>
+              <Link
+                href="/shop"
+                className="text-[11px] uppercase tracking-[0.16em] text-foreground hover:opacity-70 underline underline-offset-4"
+              >
+                Explore All
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+              {items.slice(0, 4).map((item) => (
+                <ProductGalleryCard key={item._id} item={item} />
+              ))}
+            </div>
+          </section>
         )
       })}
     </div>

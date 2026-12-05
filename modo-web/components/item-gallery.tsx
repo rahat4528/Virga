@@ -16,17 +16,18 @@ export function ItemGallery({ gallery = [], title }: ItemGalleryProps) {
 
   return (
     <div className="flex flex-col-reverse md:flex-row gap-4">
-      {/* Thumbnails */}
+      {/* Left Thumbnail Rail */}
       {images.length > 1 && (
-        <div className="flex md:flex-col gap-2.5 overflow-x-auto md:overflow-y-auto max-h-[600px] scrollbar-none py-1">
+        <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-y-auto max-h-[600px] scrollbar-none">
           {images.map((img, idx) => (
             <button
               key={`${img.src}-${idx}`}
+              type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`relative flex-shrink-0 w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border transition-all ${
+              className={`relative flex-shrink-0 w-16 h-20 sm:w-20 sm:h-24 overflow-hidden bg-muted border transition-colors ${
                 activeIndex === idx
-                  ? "border-foreground ring-1 ring-foreground"
-                  : "border-border/60 hover:border-border opacity-70 hover:opacity-100"
+                  ? "border-foreground"
+                  : "border-transparent opacity-65 hover:opacity-100"
               }`}
             >
               <Image
@@ -41,8 +42,8 @@ export function ItemGallery({ gallery = [], title }: ItemGalleryProps) {
         </div>
       )}
 
-      {/* Main Image */}
-      <div className="relative flex-1 aspect-[3/4] rounded-xl overflow-hidden bg-muted border border-border shadow-sm">
+      {/* Main Gallery Image */}
+      <div className="relative flex-1 aspect-[4/5] overflow-hidden bg-muted">
         <Image
           src={activeImage.src}
           alt={activeImage.alt || title}
@@ -53,7 +54,7 @@ export function ItemGallery({ gallery = [], title }: ItemGalleryProps) {
         />
 
         {images.length > 1 && (
-          <div className="absolute bottom-3 right-3 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono text-foreground font-medium border border-border/60">
+          <div className="absolute bottom-3 right-3 bg-background/90 px-2.5 py-1 text-[10px] font-mono text-foreground border border-border/60">
             {activeIndex + 1} / {images.length}
           </div>
         )}
